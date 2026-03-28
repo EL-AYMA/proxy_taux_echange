@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: exchange-rate-proxy
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+    consumer:
+      group-id: exchange-rate-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.proxy.exchangerate.model.ExchangeRate
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+kafka:
+  topic:
+    exchange-rate: canal-message
+
+exchange:
+  api:
+    url: https://api.exchangerate-api.com/v4/latest/USD
+
+scheduling:
+  interval: 30000
